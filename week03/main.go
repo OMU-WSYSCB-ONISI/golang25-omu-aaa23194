@@ -1,13 +1,28 @@
 package main
 
-import "fmt"
+import (
+    "fmt"
+    "math/rand"
+    "net/http"
+
+)
 
 func main() {
-	// Week 03: ここに課題のコードを記述してください
-	// 詳細な課題内容はLMSで確認してください
-	
-	fmt.Println("Week 03 課題")
-	
-	// 以下に実装してください
-	
+
+    http.HandleFunc("/webfortune", webfortuneHandler)
+
+    fmt.Println("Server running on http://localhost:8080/webfortune")
+
+    err := http.ListenAndServe(":8080", nil)
+    if err != nil {
+        fmt.Println("Server error:", err)
+    }
+}
+
+func webfortuneHandler(w http.ResponseWriter, r *http.Request) {
+    var fortunes = []string{"大吉", "中吉", "吉", "凶"}
+
+    var i int = rand.Intn(len(fortunes))
+
+    fmt.Fprintf(w, "今の運勢は%sです\n", fortunes[i])
 }
